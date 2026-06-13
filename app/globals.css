@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@theme {
+  /* Colors */
+  --color-brand-primary: #f5bf03;
+  --color-brand-white: #FFFFFF;
+  --color-text-main: ##f5bf03;
+  --color-brand-subtle: #F0FFF0; 
+  --color-bg-subtle: #F0FFF0;
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    /* Use the CSS variables directly or via @apply */
+    background-color: var(--color-brand-white);
+    color: var(--color-text-main);
+    @apply transition-colors duration-300;
+  }
+  
+  .dark body {
+    @apply bg-slate-950 text-slate-100;
+  }
+}
+
+/* Custom Component Classes */
+@utility section-container {
+  padding-block: 5rem;
+  padding-inline: 1.5rem;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+@utility btn-primary {
+  background-color: var(--color-brand-primary);
+  color: var(--color-brand-accent);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    opacity: 0.9;
+    box-shadow: 0 4px 12px rgba(0, 119, 190, 0.3);
+  }
+  
+  &:active {
+    scale: 0.95;
+  }
+}
+
+@utility btn-outline {
+  border: 2px solid var(--color-brand-primary);
+  color: var(--color-brand-primary);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background-color: var(--color-brand-primary);
+    color: var(--color-brand-accent);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
